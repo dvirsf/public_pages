@@ -1,0 +1,349 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&family=Caveat:wght@500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+#G{font-family:'Heebo',sans-serif;direction:rtl;background:#fffdf5;min-height:640px;position:relative;border-radius:12px;overflow:hidden}
+.bg-dots{position:absolute;inset:0;background-image:radial-gradient(circle,#e8d8a0 1px,transparent 1px);background-size:24px 24px;opacity:.25;pointer-events:none}
+.screen{display:none;flex-direction:column;align-items:center;padding:32px 22px 32px;min-height:640px;position:relative;z-index:2}
+.screen.on{display:flex;animation:fu .4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* INTRO */
+.d-title{font-family:'Caveat',cursive;font-size:42px;font-weight:700;color:#3a2000;text-align:center;line-height:1.15;margin-bottom:4px}
+.d-title span{color:#c07800;text-decoration:underline;text-decoration-color:#f0c040;text-underline-offset:4px}
+.d-sub{font-size:13px;color:#7a5a20;text-align:center;margin-bottom:20px}
+.verse-box{background:#fff8dc;border:2px solid #e8c840;border-radius:14px;padding:15px 20px;max-width:420px;width:100%;margin-bottom:20px;text-align:center;box-shadow:3px 3px 0 #e8c840}
+.verse-text{font-family:'Caveat',cursive;font-size:15px;color:#5a3e00;line-height:1.7;margin-bottom:4px}
+.verse-src{font-size:11px;color:#a08040}
+.motif-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;width:100%;margin-bottom:22px}
+.motif-card{background:#fff;border:2px solid #e8d080;border-radius:12px;padding:12px 6px;text-align:center;transition:all .2s;box-shadow:2px 2px 0 #e8d080}
+.motif-card:hover{transform:translateY(-3px) rotate(-1deg)}
+.motif-name{font-family:'Caveat',cursive;font-size:13px;font-weight:700;color:#7a5000;margin-top:6px}
+.btn-doodle{background:#f0c030;color:#3a2000;border:2.5px solid #c09000;padding:13px 44px;border-radius:50px;font-family:'Caveat',cursive;font-size:20px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:3px 3px 0 #c09000}
+.btn-doodle:hover{transform:translateY(-2px);box-shadow:5px 5px 0 #c09000}
+.btn-doodle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #c09000}
+
+/* MAP */
+.map-header{background:#3a2000;border-radius:14px;width:100%;max-width:460px;padding:18px 20px 14px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+.map-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#f0c030 0,#f0c030 10px,transparent 10px,transparent 16px)}
+.map-title{font-family:'Caveat',cursive;font-size:26px;color:#f0c030;margin-bottom:2px}
+.map-hint{font-size:12px;color:rgba(255,255,255,.6)}
+.score-tag{display:inline-block;background:#f0c030;color:#3a2000;font-family:'Caveat',cursive;font-size:17px;font-weight:700;padding:6px 20px;border-radius:50px;margin-bottom:16px;border:2px solid #c09000;box-shadow:2px 2px 0 #c09000}
+.map-wrap{width:100%;max-width:460px}
+.map-path{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.path-squiggle{text-align:center;font-size:14px;color:#c8a040;line-height:1;margin:2px 0}
+.stage-row{display:flex;align-items:center;gap:10px}
+.stage-num{width:30px;height:30px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:14px;font-weight:700;flex-shrink:0}
+.sn-done{background:#3a2000;border-color:#3a2000;color:#f0c030}
+.sn-active{background:#f0c030;border-color:#c09000;color:#3a2000}
+.sn-lock{background:#f5eedc;border-color:#d8c890;color:#b0a060}
+.stage-card{background:#fff;border:2px solid #e8d080;border-radius:13px;padding:12px 14px;cursor:pointer;transition:all .2s;flex:1;display:flex;align-items:center;gap:12px;box-shadow:2px 2px 0 #e8d080;margin:3px 0}
+.stage-card:hover:not(.locked){transform:translateX(-3px) rotate(-.5deg);border-color:#c09000;box-shadow:4px 4px 0 #c09000}
+.stage-card.locked{opacity:.45;cursor:default;box-shadow:none}
+.stage-card.done{border-color:#60a860;background:#f0fff0;box-shadow:2px 2px 0 #60a860}
+.stage-card.active{border-color:#c09000;background:#fffbec;box-shadow:3px 3px 0 #c09000}
+.stage-body{flex:1}
+.stage-name{font-family:'Caveat',cursive;font-size:16px;font-weight:700;color:#3a2000;margin-bottom:1px}
+.stage-desc{font-size:11px;color:#9a7a40}
+.stage-pill{font-family:'Caveat',cursive;font-size:12px;padding:3px 10px;border-radius:20px;white-space:nowrap;border:1.5px solid}
+.p-open{background:#fff8dc;color:#8a6000;border-color:#e8c840}
+.p-done{background:#e8ffe8;color:#2a6020;border-color:#60a860}
+.p-lock{background:#f5f0e8;color:#b0a060;border-color:#d8c890}
+.sec-label{font-family:'Caveat',cursive;font-size:13px;color:#9a7a40;text-align:center;margin:8px 0 4px;letter-spacing:.5px}
+.sec-line{border:none;border-top:2px dashed #e0c880;margin:4px 0 8px}
+
+/* QUESTION */
+.q-wrap{width:100%;max-width:500px}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q-cat{font-family:'Caveat',cursive;font-size:15px;font-weight:700;padding:5px 14px;border-radius:20px;border:2px solid;color:#fff}
+.q-num{font-size:12px;color:#9a7a40;font-family:'Caveat',cursive;font-size:14px}
+.prog-track{background:#e8d8a0;height:8px;border-radius:8px;width:100%;margin-bottom:16px;overflow:hidden;border:1.5px solid #d0c080}
+.prog-fill{height:100%;background:#f0c030;border-radius:8px;transition:width .5s ease}
+.q-card{background:#fff;border:2.5px solid #e8d080;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:3px 3px 0 #e8d080;position:relative}
+.q-doodle{position:absolute;top:-14px;right:16px}
+.q-text{font-family:'Caveat',cursive;font-size:20px;font-weight:700;color:#3a2000;line-height:1.5;margin-bottom:6px}
+.q-src{font-size:11px;color:#b0a060;font-style:italic}
+.a-list{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.a-btn{background:#fff;border:2px solid #e8d080;border-radius:12px;padding:12px 16px;font-family:'Caveat',cursive;font-size:17px;color:#3a2000;cursor:pointer;transition:all .2s;text-align:right;width:100%;direction:rtl;display:flex;align-items:center;gap:10px;box-shadow:2px 2px 0 #e8d080}
+.a-btn:hover:not(:disabled){border-color:#c09000;background:#fffbec;box-shadow:3px 3px 0 #c09000;transform:translateX(-2px)}
+.a-btn.correct{background:#e8ffe8;border-color:#50a050;color:#1a5010;box-shadow:2px 2px 0 #50a050}
+.a-btn.wrong{background:#ffe8e8;border-color:#c04040;color:#701010;box-shadow:2px 2px 0 #c04040}
+.a-circle{width:26px;height:26px;border-radius:50%;background:#fff8dc;border:2px solid #e8c840;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;color:#8a6000;font-family:'Caveat',cursive}
+.fact-card{border-radius:14px;padding:14px 16px;font-family:'Caveat',cursive;font-size:16px;line-height:1.65;margin-bottom:12px;animation:fu .3s ease;border:2px solid}
+.fact-card.ok{background:#e8ffe8;border-color:#50a050;color:#1a5010;box-shadow:2px 2px 0 #50a050}
+.fact-card.err{background:#ffe8e8;border-color:#c04040;color:#701010;box-shadow:2px 2px 0 #c04040}
+.fact-label{font-size:14px;font-weight:700;margin-bottom:5px}
+.btn-row{display:flex;gap:10px;justify-content:center}
+.btn-ghost{background:#fff;border:2px solid #e8d080;color:#7a5a20;padding:10px 22px;border-radius:50px;font-family:'Caveat',cursive;font-size:16px;cursor:pointer;transition:all .2s;box-shadow:2px 2px 0 #e8d080}
+.btn-ghost:hover{border-color:#c09000;box-shadow:3px 3px 0 #c09000}
+
+/* FINAL */
+.final-banner{background:#3a2000;border-radius:14px;width:100%;max-width:460px;padding:24px 20px 18px;text-align:center;margin-bottom:18px;border:3px solid #f0c030}
+.final-banner-title{font-family:'Caveat',cursive;font-size:32px;color:#f0c030;margin-bottom:2px}
+.final-banner-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.score-box{background:#f0c030;border:2.5px solid #c09000;border-radius:16px;padding:16px 32px;text-align:center;margin-bottom:6px;box-shadow:4px 4px 0 #c09000;max-width:220px}
+.score-big{font-family:'Caveat',cursive;font-size:52px;font-weight:700;color:#3a2000;line-height:1}
+.score-of{font-family:'Caveat',cursive;font-size:16px;color:#7a5000}
+.final-stars{font-size:32px;text-align:center;margin-bottom:14px}
+.final-msg-card{background:#fff;border:2px solid #e8d080;border-radius:14px;padding:16px 18px;max-width:420px;width:100%;font-family:'Caveat',cursive;font-size:16px;color:#3a2000;line-height:1.7;text-align:center;margin-bottom:10px;box-shadow:2px 2px 0 #e8d080}
+.insight-card{background:#fff8dc;border:2px solid #e8c840;border-radius:14px;padding:14px 18px;max-width:420px;width:100%;font-family:'Caveat',cursive;font-size:15px;color:#5a3e00;line-height:1.75;text-align:center;margin-bottom:20px;box-shadow:2px 2px 0 #e8c840}
+</style>
+
+<div id="G">
+<div class="bg-dots"></div>
+
+<!-- INTRO -->
+<div class="screen on" id="sc-intro">
+  <svg width="80" height="72" viewBox="0 0 80 72" style="margin-bottom:10px">
+    <ellipse cx="40" cy="34" rx="24" ry="20" fill="none" stroke="#c07800" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 22 Q27 13 32 10 Q37 7 39 13" fill="none" stroke="#c07800" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M50 22 Q53 13 48 10 Q43 7 41 13" fill="none" stroke="#c07800" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M22 42 Q18 58 24 64 Q31 70 40 68 Q49 70 56 64 Q62 58 58 42" fill="none" stroke="#c07800" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="32" y1="30" x2="36" y2="30" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="44" y1="30" x2="48" y2="30" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M34 38 Q40 43 46 38" fill="none" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M14 20 Q10 16 14 12" fill="none" stroke="#f0c030" stroke-width="2" stroke-linecap="round"/>
+    <path d="M66 20 Q70 16 66 12" fill="none" stroke="#f0c030" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="10" r="2" fill="#f0c030"/>
+    <circle cx="68" cy="10" r="2" fill="#f0c030"/>
+  </svg>
+  <h1 class="d-title">האם אתה מכיר את<br><span>מוח התלמידים?</span></h1>
+  <p class="d-sub">7 שלבים — מדע, הומור, ותובנות לכיתה</p>
+  <div class="verse-box">
+    <p class="verse-text">"המוח לא נועד לחשוב — הוא נועד להציל חיים.<br>למידה היא תופעת לוואי של הישרדות."</p>
+    <p class="verse-src">John Medina — Brain Rules, 2008</p>
+  </div>
+  <div class="motif-grid">
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="13" r="9" fill="none" stroke="#c07800" stroke-width="2"/><line x1="11" y1="11" x2="13" y2="11" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="11" x2="19" y2="11" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><path d="M12 16 Q15 18.5 18 16" fill="none" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><path d="M9 20 Q7 27 15 28 Q23 27 21 20" fill="none" stroke="#c07800" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="motif-name">ריכוז</div>
+    </div>
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><rect x="6" y="8" width="18" height="16" rx="3" fill="none" stroke="#c07800" stroke-width="2"/><line x1="10" y1="13" x2="20" y2="13" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="17" x2="16" y2="17" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><path d="M20 4 L20 8" stroke="#c07800" stroke-width="2" stroke-linecap="round"/><path d="M10 4 L10 8" stroke="#c07800" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="motif-name">זיכרון</div>
+    </div>
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 7 Q8 10 8 16 Q8 22 15 24 Q22 22 22 16 Q22 10 15 7Z" fill="none" stroke="#c07800" stroke-width="2"/><path d="M11 14 Q15 20 19 14" fill="none" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="motif-name">רגש</div>
+    </div>
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><rect x="8" y="5" width="14" height="22" rx="3" fill="none" stroke="#c07800" stroke-width="2"/><line x1="12" y1="10" x2="18" y2="10" stroke="#e8a820" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14" x2="18" y2="14" stroke="#e8a820" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2" fill="none" stroke="#c07800" stroke-width="1.5"/></svg>
+      <div class="motif-name">מולטיטסקינג</div>
+    </div>
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 22 Q8 8 15 6 Q22 8 22 22" fill="none" stroke="#c07800" stroke-width="2" stroke-linecap="round"/><path d="M11 18 Q15 22 19 18" fill="none" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.5" fill="#c07800"/><circle cx="18" cy="14" r="1.5" fill="#c07800"/></svg>
+      <div class="motif-name">שפת הדור</div>
+    </div>
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><rect x="5" y="8" width="20" height="15" rx="2" fill="none" stroke="#c07800" stroke-width="2"/><polygon points="13,12 13,18 19,15" fill="#e8a820"/><line x1="10" y1="24" x2="20" y2="24" stroke="#c07800" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="23" x2="15" y2="25" stroke="#c07800" stroke-width="2"/></svg>
+      <div class="motif-name">עולם הדור</div>
+    </div>
+    <div class="motif-card">
+      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 18 Q8 10 15 8 Q22 10 22 18 Q22 24 15 25 Q8 24 8 18Z" fill="none" stroke="#c07800" stroke-width="2"/><line x1="15" y1="12" x2="15" y2="18" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="21" r="1.5" fill="#e8a820"/></svg>
+      <div class="motif-name">פדיחות</div>
+    </div>
+    <div class="motif-card" style="background:#f0c030;border-color:#c09000;box-shadow:2px 2px 0 #c09000">
+      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 5 L18 12 L26 12 L20 17 L22 25 L15 20 L8 25 L10 17 L4 12 L12 12Z" fill="none" stroke="#3a2000" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div class="motif-name" style="color:#3a2000">יאללה!</div>
+    </div>
+  </div>
+  <button class="btn-doodle" onclick="goMap()">התחל במסע ✏️</button>
+</div>
+
+<!-- MAP -->
+<div class="screen" id="sc-map">
+  <div class="map-header">
+    <div class="map-title">🗺️ מפת המסע</div>
+    <div class="map-hint">השלבים נפתחים לפי הסדר</div>
+  </div>
+  <div class="score-tag">ניקוד: <span id="map-score">0</span> נקודות ⭐</div>
+  <div class="map-wrap"><div class="map-path" id="map-path"></div></div>
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="sc-q">
+  <div class="q-wrap">
+    <div class="q-top">
+      <span class="q-cat" id="q-cat"></span>
+      <span class="q-num" id="q-num"></span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="q-prog"></div></div>
+    <div class="q-card">
+      <div class="q-doodle" id="q-doodle"></div>
+      <p class="q-text" id="q-text"></p>
+      <p class="q-src" id="q-src"></p>
+    </div>
+    <div class="a-list" id="a-list"></div>
+    <div id="fact-area"></div>
+    <div class="btn-row" id="next-row" style="display:none">
+      <button class="btn-ghost" onclick="goMap()">⬅ מפה</button>
+      <button class="btn-doodle" style="padding:10px 28px;font-size:17px" onclick="goNext()" id="btn-next">הבא ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="sc-final">
+  <div class="final-banner">
+    <div style="font-size:44px;margin-bottom:6px">🎉</div>
+    <div class="final-banner-title">סיימת את המסע!</div>
+    <div class="final-banner-sub">הנה מה שהמוח שלך קלט</div>
+  </div>
+  <div class="score-box">
+    <div class="score-big" id="final-num">0</div>
+    <div class="score-of">נקודות מתוך 70</div>
+  </div>
+  <div class="final-stars" id="final-stars">⭐⭐⭐</div>
+  <div class="final-msg-card" id="final-msg"></div>
+  <div class="insight-card">
+    💡 <b>רגע... מה קרה לכם עכשיו?</b><br>
+    שאלה ← מתח ← תשובה ← רגש ← עובדה<br>
+    זו הנוסחה שהמוח אוהב ✓<br>
+    ואפשר לעשות את זה בכל שיעור, בכל מקצוע!
+  </div>
+  <button class="btn-doodle" onclick="restart()">🔄 שחק שוב</button>
+</div>
+</div>
+
+<script>
+const DOODLES=[
+  `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="14" r="10" fill="none" stroke="#c07800" stroke-width="2.5" stroke-linecap="round"/><line x1="11" y1="11" x2="14" y2="11" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="11" x2="21" y2="11" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/><path d="M11 17 Q16 21 21 17" fill="none" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><path d="M10 22 Q8 29 16 30 Q24 29 22 22" fill="none" stroke="#c07800" stroke-width="2" stroke-linecap="round"/></svg>`,
+  `<svg width="32" height="32" viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="3" fill="none" stroke="#c07800" stroke-width="2.5"/><line x1="10" y1="12" x2="22" y2="12" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="16" x2="18" y2="16" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="20" x2="15" y2="20" stroke="#e8a820" stroke-width="2" stroke-linecap="round"/></svg>`,
+  `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 6 Q7 10 7 17 Q7 24 16 27 Q25 24 25 17 Q25 10 16 6Z" fill="none" stroke="#c07800" stroke-width="2.5"/><path d="M11 15 Q16 22 21 15" fill="none" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="13" r="2" fill="#e8a820"/><circle cx="20" cy="13" r="2" fill="#e8a820"/></svg>`,
+  `<svg width="32" height="32" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="20" rx="3" fill="none" stroke="#c07800" stroke-width="2.5"/><line x1="13" y1="9" x2="19" y2="9" stroke="#e8a820" stroke-width="1.8" stroke-linecap="round"/><line x1="13" y1="13" x2="19" y2="13" stroke="#e8a820" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="20" r="2" fill="none" stroke="#c07800" stroke-width="1.8"/></svg>`,
+  `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 24 Q8 8 16 5 Q24 8 24 24" fill="none" stroke="#c07800" stroke-width="2.5" stroke-linecap="round"/><path d="M11 19 Q16 24 21 19" fill="none" stroke="#e8a820" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="14" r="2" fill="#c07800"/><circle cx="20" cy="14" r="2" fill="#c07800"/></svg>`,
+  `<svg width="32" height="32" viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="18" rx="2" fill="none" stroke="#c07800" stroke-width="2.5"/><polygon points="14,13 14,21 22,17" fill="#e8a820"/><line x1="10" y1="28" x2="22" y2="28" stroke="#c07800" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 20 Q8 10 16 7 Q24 10 24 20 Q24 27 16 28 Q8 27 8 20Z" fill="none" stroke="#c07800" stroke-width="2.5"/><line x1="16" y1="12" x2="16" y2="20" stroke="#e8a820" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="23" r="2" fill="#e8a820"/></svg>`
+];
+
+const STAGES=[
+  {name:"ריכוז",bg:"#8B4513",qs:[
+    {q:"כמה דקות בממוצע מסוגל תלמיד להישאר מרוכז לפני שהמוח זקוק לשינוי?",src:"Microsoft Research, 2015",
+     a:["45–60 דקות","20–30 דקות","8–10 דקות","3–5 דקות"],cor:2,
+     fact:"המוח מאבד ריכוז אחרי 8–10 דקות בלבד! שינוי פעילות קטן — שאלה, תמונה, הפסקה — מחזיר אותו לנקודת ההתחלה. זה המדע מאחורי הכלי הזה!"}
+  ]},
+  {name:"זיכרון",bg:"#6B4A9B",qs:[
+    {q:"כמה אחוז מהמידע שנשמע בהרצאה נזכור אחרי 24 שעות?",src:"Edgar Dale — Cone of Experience",
+     a:["70%","50%","30%","5%"],cor:3,
+     fact:"אנחנו זוכרים רק 5% ממה ששמענו — אבל 75% ממה שתרגלנו בפועל! כלים אינטראקטיביים מעלים שיעור זיכרון פי 15."},
+    {q:"מה הטכניקה המוכחת ביותר לחיזוק זיכרון לטווח ארוך?",src:"Roediger & Karpicke, 2006",
+     a:["קריאה חוזרת","סימון בטוסטים","בחינת עצמך — retrieval practice","שינה מיד אחרי לימוד"],cor:2,
+     fact:"Retrieval practice — בחינת עצמך — חזק פי 2 מסימון. כל פעם שמנסים לשלוף מהזיכרון, הסינפסות מתחזקות."}
+  ]},
+  {name:"רגש ולמידה",bg:"#9B2060",qs:[
+    {q:"איזה גורם מוחי מחליט אם מידע ייכנס לזיכרון?",src:"Joseph LeDoux — The Emotional Brain",
+     a:["קורטקס הפרה-פרונטלי","הצרבלום","האמיגדלה","ההיפוקמפוס"],cor:2,
+     fact:"האמיגדלה — מרכז הרגש — מחליטה: האם המידע חשוב לזכור? רגש חיובי = דלת פתוחה. רגש שלילי = דלת נעולה."},
+    {q:"מה משפר למידה יותר מכל גורם אחר לפי Hattie?",src:"John Hattie — Visible Learning, 2009",
+     a:["כיתה קטנה","ציפיות גבוהות של המורה","ספרי לימוד חדשים","תכנית לימודים מפורטת"],cor:1,
+     fact:"אפקט פיגמליון: הציפיות שהמורה משדר הן הגורם המשפיע ביותר. אנחנו גדלים לפי מה שמאמינים שנוכל להשיג."}
+  ]},
+  {name:"מולטיטסקינג",bg:"#B04010",qs:[
+    {q:"כמה זמן לוקח למוח לחזור לריכוז אחרי הסחה של שנייה?",src:"Gloria Mark, UC Irvine",
+     a:["30 שניות","2 דקות","23 דקות","שעה"],cor:2,
+     fact:"23 דקות! אפילו הסחה של שנייה אחת דורשת 23 דקות לחזרה לריכוז מלא. מכאן חשיבות סביבת הלמידה."}
+  ]},
+  {name:"שפת הדור",bg:"#1a6080",qs:[
+    {q:"תלמיד אמר לך 'זה היה סיגמה ממש'. מה הוא התכוון?",src:"מילון הסלנג של דור Z, 2024",
+     a:["משהו מביך מאוד","משהו מאוד מרשים וחזק","הוא עייף","הוא לא הבין"],cor:1,
+     fact:"סיגמה = אדם חזק ועצמאי שלא צריך אישור של אחרים. אם תלמיד קרא לך סיגמה — זו מחמאה גדולה! 😄"},
+    {q:"תלמידה כתבה: 'המשימה הזאת no cap fire 🔥'. מה היא אמרה?",src:"Gen Z Slang Dictionary",
+     a:["היא לא תגיש","המשימה מדהימה ובלי שקרים","היא כועסת","היא לא הבינה"],cor:1,
+     fact:"'No cap' = ללא שקר. 'Fire' = מדהים. תרגום חופשי: 'המשימה פשוט מדהימה, ברצינות!' 🎉"}
+  ]},
+  {name:"עולם הדור",bg:"#0a5040",qs:[
+    {q:"מה זה TikTok Brain — תופעה שמטרידה חוקרים?",src:"Harvard Health Publishing, 2023",
+     a:["מוח שנפגע מקרינה","קושי בריכוז ממושך בגלל תוכן קצר","אדיקשן לריקוד","מוח שלא ישן"],cor:1,
+     fact:"תוכן של 15 שניות מאמן את המוח לדרוש גירוי חדש כל הזמן. זה לא עצלות — זה עיצוב עצבי!"},
+    {q:"כמה שעות ביום בממוצע מבלים בני נוער ישראלים מול מסכים?",src:"מחקר האוניברסיטה הפתוחה, 2023",
+     a:["2–3 שעות","4–5 שעות","7–9 שעות","12+ שעות"],cor:2,
+     fact:"7–9 שעות ביום — יותר משעות בית הספר. זה לא אויב, זה המציאות. השאלה היא איך הכיתה מנצחת על תשומת הלב."}
+  ]},
+  {name:"הפדיחות הגדולות",bg:"#506010",qs:[
+    {q:"מורה אמר 'שלח לי בווטסאפ'. מה הכיתה חשבה בפנים?",src:"סקר בין תלמידים, 2024 😄",
+     a:["וואו, המורה מודרני!","למה לא בסנאפ?","הוא לא יודע שיש טלגרם","כולם חשבו את כל אחת"],cor:3,
+     fact:"לכל קבוצת גיל פלטפורמה אחרת. הסוד: לשאול אותם איפה הם מתקשרים — ולפגוש אותם שם!"},
+    {q:"תלמיד ענה נכון וצעק 'LETS GOOOO'. מה עשית?",src:"כל מורה שנתקל בזה 😄",
+     a:["ביקשתי שישב בשקט","לא הבנתי","הצטרפתי ואמרתי LETS GO","שלחתי לרכז"],cor:2,
+     fact:"מורה שהצטרף ואמר LETS GO — יצר רגע חיבור אמיתי. הומור עצמי הוא כוח פדגוגי! 🎉"}
+  ]}
+];
+
+const LTR=["א","ב","ג","ד"];
+let S={score:0,done:[],cur:0,qIdx:0,sel:null,ss:{}};
+const TQ=STAGES.reduce((a,s)=>a+s.qs.length,0);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById('sc-'+id).classList.add('on')}
+
+function goMap(){
+  document.getElementById('map-score').textContent=S.score;
+  const p=document.getElementById('map-path');p.innerHTML='';
+  let sciDone=false,funDone=false;
+  const funnyIdx=4;
+  STAGES.forEach((st,i)=>{
+    if(!sciDone&&i<funnyIdx){const lb=document.createElement('div');lb.className='sec-label';lb.textContent='— מדע המוח —';p.appendChild(lb);sciDone=true;}
+    if(!funDone&&i>=funnyIdx){const hr=document.createElement('hr');hr.className='sec-line';p.appendChild(hr);const lb=document.createElement('div');lb.className='sec-label';lb.style.color='#8a6000';lb.textContent='✏️ היכרות עם הדור ✏️';p.appendChild(lb);funDone=true;}
+    if(i>0&&!(!sciDone||!funDone)){const sq=document.createElement('div');sq.className='path-squiggle';sq.textContent='↓';p.appendChild(sq);}
+    const isDone=S.done.includes(i),isActive=!isDone&&(i===0||S.done.includes(i-1));
+    const row=document.createElement('div');row.className='stage-row';
+    const num=document.createElement('div');num.className='stage-num '+(isDone?'sn-done':isActive?'sn-active':'sn-lock');num.textContent=isDone?'✓':(i+1);
+    const card=document.createElement('div');card.className='stage-card'+(isDone?' done':isActive?' active':' locked');
+    card.innerHTML=`<div style="flex-shrink:0">${DOODLES[i]}</div><div class="stage-body"><div class="stage-name">${st.name}</div></div><span class="stage-pill ${isDone?'p-done':isActive?'p-open':'p-lock'}">${isDone?`✓ +${S.ss[i]||0}נק'`:isActive?'▶ פתוח':'🔒'}</span>`;
+    if(isActive)card.onclick=()=>openStage(i);
+    row.appendChild(num);row.appendChild(card);p.appendChild(row);
+  });
+  show('map');
+}
+
+function openStage(i){S.cur=i;S.qIdx=0;S.sel=null;loadQ();show('q')}
+function getQI(){let c=0;for(let i=0;i<S.cur;i++)c+=STAGES[i].qs.length;return c+S.qIdx;}
+
+function loadQ(){
+  const st=STAGES[S.cur],q=st.qs[S.qIdx];
+  const cat=document.getElementById('q-cat');
+  cat.textContent=st.name;cat.style.background=st.bg;
+  document.getElementById('q-doodle').innerHTML=DOODLES[S.cur];
+  document.getElementById('q-num').textContent=`שאלה ${S.qIdx+1} מתוך ${st.qs.length}`;
+  document.getElementById('q-prog').style.width=`${((getQI()+1)/TQ)*100}%`;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-src').textContent='('+q.src+')';
+  const al=document.getElementById('a-list');al.innerHTML='';
+  q.a.forEach((ans,i)=>{
+    const b=document.createElement('button');b.className='a-btn';
+    b.innerHTML=`<span class="a-circle">${LTR[i]}</span>${ans}`;
+    b.onclick=()=>pick(i);al.appendChild(b);
+  });
+  document.getElementById('fact-area').innerHTML='';
+  document.getElementById('next-row').style.display='none';
+  S.sel=null;
+}
+
+function pick(idx){
+  if(S.sel!==null)return;S.sel=idx;
+  const q=STAGES[S.cur].qs[S.qIdx];
+  document.querySelectorAll('.a-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.cor){b.classList.add('correct');b.querySelector('.a-circle').textContent='✓';}
+    else if(i===idx){b.classList.add('wrong');b.querySelector('.a-circle').textContent='✗';}
+  });
+  const ok=idx===q.cor;
+  if(ok){S.score+=10;S.ss[S.cur]=(S.ss[S.cur]||0)+10;}
+  document.getElementById('fact-area').innerHTML=`<div class="fact-card ${ok?'ok':'err'}"><div class="fact-label">${ok?'✅ נכון מאוד!':'❌ לא בדיוק...'}</div>${q.fact}</div>`;
+  const hasMore=S.qIdx+1<STAGES[S.cur].qs.length,allDone=S.done.length+1>=STAGES.length&&!hasMore;
+  document.getElementById('btn-next').textContent=allDone?'לסיום 🎉':hasMore?'שאלה הבאה ▶':'לבחירת שלב ▶';
+  document.getElementById('next-row').style.display='flex';
+}
+
+function goNext(){
+  if(S.qIdx+1<STAGES[S.cur].qs.length){S.qIdx++;S.sel=null;loadQ();}
+  else{if(!S.done.includes(S.cur))S.done.push(S.cur);if(S.done.length>=STAGES.length)showFinal();else goMap();}
+}
+
+function showFinal(){
+  document.getElementById('final-num').textContent=S.score;
+  document.getElementById('final-stars').textContent=S.score>=50?'⭐⭐⭐':S.score>=30?'⭐⭐':'⭐';
+  document.getElementById('final-msg').textContent=S.score>=50?'מרשים מאוד! מוח מדעי + נשמת Z. אתה מוכן לכיתה!':S.score>=30?'טוב מאוד! עוד קצת ותהיה מומחה מוח ודור.':'המוח שלך צריך עוד תרגול — בדיוק כמו של התלמידים 😄';
+  show('final');
+}
+
+function restart(){S={score:0,done:[],cur:0,qIdx:0,sel:null,ss:{}};show('intro')}
+</script>
